@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+      Favorite Verses
+    </ion-title>
+  </ion-toolbar>
+  <ion-segment [(ngModel)]="favsTab" class="background">
+    <ion-segment-button value="M" (click)="getMyFavVerses()">
+      My Favorites
+    </ion-segment-button>
+    <ion-segment-button value="A" (click)="getAllFavVerses()">
+      People Favorites
+    </ion-segment-button>
+  </ion-segment>
+  <table style="width:100%; background-color: transparent;;padding:0"> 
+        <tr class="recordsCount">
+            <td>
+                &nbsp;
+            </td>
+            <td>
+                {{favVersesList.length}} record(s) found!
+            </td>
+            <td>
+                &nbsp;
+            </td>
+        </tr>
+    </table>
+</ion-header>
+
+<ion-content class="background">
+  <app-fav-verses [favVersesList]="favVersesList" [favsTab]="favsTab" [bibleLanguage]="bibleLanguage"></app-fav-verses>
+</ion-content>

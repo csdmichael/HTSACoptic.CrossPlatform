@@ -1,0 +1,228 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+      {{personDisplayName}}
+    </ion-title>
+    <!--
+    <ion-avatar (click)="goToPersonMenu()" slot="end">
+        <img [src]="personAvatarUrl" />
+    </ion-avatar>
+    -->
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+  <ion-list class="background">
+      <ion-item class="background" (click)="expandProfile()">
+        <table style="width:100%">
+          
+          <tr>
+            <td style="width:10%">
+              <ion-thumbnail class='thumbnailClass'>
+                <img src="../../assets/icon/profile.png"/>
+              </ion-thumbnail>
+            </td>
+            <td style="width:5%">&nbsp;</td>
+            <td style="width:75%">
+              <strong>Profile</strong>
+            </td>
+            <td style="width:10%">
+              <ion-avatar>
+                <ion-icon [name]="profileArrowIcon" style="zoom:2.0;"></ion-icon>
+              </ion-avatar>
+            </td>
+          </tr>  
+          
+        </table>
+      </ion-item>  
+      <div *ngIf="showProfileItems">
+        <ion-item class="background" (click)="profileInfo()">
+          <table style="width:100%">
+            
+            <tr>
+              <td style="width:15%">
+                  &nbsp;
+              </td>
+              <td style="width:10%">
+                <ion-thumbnail class='thumbnailClass'>
+                  <img src="../../assets/icon/profileInfo.png"/>
+                </ion-thumbnail>
+              </td>
+              <td style="width:5%">&nbsp;</td>
+              <td style="width:60%">
+                <strong>My Information</strong>
+              </td>
+              <td style="width:10%">
+                <ion-avatar class='thumbnailClass'>
+                  <img src="../../assets/icon/greenCircle.png"/>
+                </ion-avatar>
+              </td>
+            </tr>  
+             
+          </table>
+        </ion-item>   
+        <ion-item class="background" (click)="profilePhoto()">
+          <table style="width:100%">
+             
+            <tr>
+              <td style="width:15%">
+                  &nbsp;
+              </td>
+              <td style="width:10%">
+                <ion-thumbnail class='thumbnailClass'>
+                  <img src="../../assets/icon/profilePhoto.png"/>
+                </ion-thumbnail>
+              </td>
+              <td style="width:5%">&nbsp;</td>
+              <td style="width:60%">
+                <strong>Profile Photo</strong>
+              </td>
+              <td style="width:10%">
+                <ion-avatar class='thumbnailClass'>
+                  <img *ngIf = "!hasPic" src="../../assets/icon/redCircle.png"/>
+                  <img *ngIf = "hasPic" src="../../assets/icon/greenCircle.png"/>
+                </ion-avatar>
+              </td>
+            </tr>  
+             
+          </table>
+        </ion-item>   
+        <ion-item class="background" (click)="changePassword()">
+          <table style="width:100%">
+              
+            <tr>
+              <td style="width:15%">
+                  &nbsp;
+              </td>
+              <td style="width:10%">
+                <ion-thumbnail class='thumbnailClass'>
+                  <img src="../../assets/icon/changePassword.png"/>
+                </ion-thumbnail>
+              </td>
+              <td style="width:5%">&nbsp;</td>
+              <td style="width:60%">
+                <strong>Change Password</strong>
+              </td>
+              <td style="width:10%">
+                &nbsp;
+              </td>
+            </tr>  
+             
+          </table>  
+        </ion-item>  
+        <ion-item class="background" (click)="privacySettings()">
+          <table style="width:100%">
+            
+            <tr>
+              <td style="width:15%">
+                  &nbsp;
+              </td>
+              <td style="width:10%">
+                <ion-thumbnail class='thumbnailClass'>
+                  <img src="../../assets/icon/privacySettings.png"/>
+                </ion-thumbnail>
+              </td>
+              <td style="width:5%">&nbsp;</td>
+              <td style="width:60%">
+                <strong>Privacy Settings</strong>
+              </td>
+              <td style="width:10%">
+                &nbsp;
+              </td>
+            </tr> 
+             
+          </table> 
+        </ion-item> 
+      </div>
+      <ion-item class="background" (click)="joinChurch()">
+        <table style="width:100%">
+           
+          <tr>
+            <td style="width:10%">
+              <ion-thumbnail class='thumbnailClass'>
+                <img src="../../assets/icon/joinChurch.png"/>
+              </ion-thumbnail>
+            </td>
+            <td style="width:5%">&nbsp;</td>
+            <td style="width:75%">
+              <strong>Join Church</strong>
+            </td>
+            <td style="width:10%">
+              <ion-avatar class='thumbnailClass'>
+                <img src="../../assets/icon/{{joinIndicator}}Circle.png"/>
+              </ion-avatar>
+            </td>
+          </tr>  
+         
+        </table>  
+      </ion-item>   
+      <ion-item class="background" (click)="expandAdmin()" *ngIf="isAppAdmin || isChurchAdmin">
+        <table style="width:100%">
+           
+          <tr>
+            <td style="width:10%">
+              <ion-thumbnail class='thumbnailClass'>
+                <img src="../../assets/icon/administration.png"/>
+              </ion-thumbnail>
+            </td>
+            <td style="width:5%">&nbsp;</td>
+            <td style="width:75%">
+              <strong>Administration</strong>
+            </td>
+            <td style="width:10%">
+              <ion-icon [name]="adminArrowIcon" style="zoom:2.0;"></ion-icon>
+            </td>
+          </tr>  
+        </table> 
+      </ion-item>
+      <div *ngIf="(isAppAdmin || isChurchAdmin) && showAdminItems">
+        <ion-item class="background" (click)="joinReuests()">
+          <table style="width:100%">
+           
+            <tr>
+              <td style="width:15%">
+                &nbsp;
+              </td>
+              <td style="width:10%">
+                <ion-thumbnail class='thumbnailClass'>
+                  <img src="../../assets/icon/joinRequests.png"/>
+                </ion-thumbnail>
+              </td>
+              <td style="width:5%">&nbsp;</td>
+              <td style="width:60%">
+
+                <strong>Join Requests</strong>
+              </td>
+              <td style="width:10%">
+                {{joinRequestsCount}}
+              </td>
+            </tr>  
+            
+          </table> 
+        </ion-item>
+      </div>
+      <ion-item class="background" (click)="logOutCheck()">
+        <table style="width:100%">
+          
+          <tr>
+            <td style="width:10%">
+              <ion-thumbnail class='thumbnailClass'>
+                <img src="../../assets/icon/logOut.png"/>
+              </ion-thumbnail>
+            </td>
+            <td style="width:5%">&nbsp;</td>
+            <td style="width:75%">
+              <strong>Log Out</strong>
+            </td>
+            <td style="width:10%">
+              &nbsp;
+            </td>
+          </tr>  
+         
+        </table> 
+      </ion-item>    
+  </ion-list>
+</ion-content>

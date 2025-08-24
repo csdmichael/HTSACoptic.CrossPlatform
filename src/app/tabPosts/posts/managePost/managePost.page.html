@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+      <span *ngIf="isNew">Add</span>
+      <span *ngIf="!isNew">Edit</span> 
+      Post
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+  <ion-card>
+  <ion-textarea placeholder="Type post text here..." [(ngModel)]="currPost.PostBody" style="width:100%"></ion-textarea>
+    <br/>
+    <img [src]="currPost.PostImageUrl" *ngIf="currPost.PostImageUrl" style='width:100%' /> 
+    <div>
+      <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+        <ion-fab-button>
+          <input type="file" (change)="savePicWeb($event)" accept="image/jpg" name="file" id="file" class="fileInput"/>
+          <label for="file"><ion-icon name="images" style="zoom:3.0"></ion-icon></label>
+        </ion-fab-button>
+      </ion-fab>
+    </div>
+    <br/>
+  </ion-card>
+  <ion-grid>
+    <ion-row>
+      <ion-col text-center>
+          <button class="cp-button-blue" ion-button block (click)="savePost()">
+           Publish
+          </button>
+      </ion-col>
+    </ion-row>
+    <ion-row *ngIf="!isNew">
+      <ion-col text-center>
+          <button class="cp-button-red" ion-button block (click)="deletePost()">
+            Delete
+          </button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

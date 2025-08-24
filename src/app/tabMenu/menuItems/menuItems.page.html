@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <app-person-menu [srcPage]="'tabMenu'"></app-person-menu>
+    <ion-title align-self-center>
+      Menu
+    </ion-title>
+    
+  </ion-toolbar>
+
+  <ion-segment [(ngModel)]="menuTab" class="background" *ngIf="!isGuest && showTabs">
+    <ion-segment-button value="General">
+      General
+    </ion-segment-button>
+    <ion-segment-button value="Member">
+      Member
+    </ion-segment-button>
+  </ion-segment>
+</ion-header>
+
+<ion-content class="background">
+
+  <div [ngSwitch]="menuTab">
+    <ion-grid style="cursor:pointer" *ngSwitchCase="'General'">
+      <ion-row wrap>
+        <ion-col text-center size="4" *ngFor="let g of generalModules" (click)="goToOtherPage(g?.TargetPage, g?.ModuleParam)"
+              [class.hide]="g?.isHidden || (isGuest && g.ModuleName == 'People')">
+          <!--<ion-thumbnail>-->
+          <img src="../assets/icon/{{g?.ImageName}}.png">
+          <br/>
+          <!--</ion-thumbnail>-->
+          {{g?.ModuleName}}
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-grid style="cursor:pointer"  *ngSwitchCase="'Member'">
+      <ion-row wrap>
+        <ion-col text-center size="4" *ngFor="let m of memberModules" (click)="goToOtherPage(m?.TargetPage, m?.ModuleParam)"
+              [class.hide]="m?.isHidden">
+          <!--<ion-thumbnail>-->
+          <img src="../assets/icon/{{m?.ImageName}}.png">
+          <br/>
+          <!--</ion-thumbnail>-->
+          {{m?.ModuleName}}
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

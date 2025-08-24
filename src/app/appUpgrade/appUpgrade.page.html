@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-title>
+      App Upgrade
+    </ion-title>
+    <ion-buttons slot="end">
+        <ion-icon name="exit" style="zoom:2.0;" (click)="exit()"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+  <ion-card>
+    <b>
+      You are on an old version of the App that is no longer supported!<br/>
+      You can either upgrade your App from App Store by clicking the button below or exit the App...
+    </b>
+    <br/><br/>
+    <button class="cp-button-blue" ion-button block (click)="upgradeApp()">
+        Upgrade App
+    </button>
+  </ion-card>
+</ion-content>

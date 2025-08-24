@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+      {{displayName}}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+  <app-person-details [PersonDetails]="personDetails" [PicUrl]="picUrl"></app-person-details>
+  <ion-grid>
+    <ion-row>
+      <ion-col text-center>
+        <button class="cp-button-blue" ion-button block (click)="Approve()">
+          Approve
+        </button>
+      </ion-col>
+      <ion-col text-center>
+        <button class="cp-button-red" ion-button block (click)="Reject()">
+          Reject
+        </button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

@@ -1,0 +1,103 @@
+<ion-header>
+  <ion-toolbar class="background">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+      Bible Settings
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+
+  <ion-list class="background">
+    <ion-radio-group (ionChange)="changeSearchProcessing($event)">
+      <ion-list-header class="sectionActive">
+        <b>Search Processing</b>
+      </ion-list-header>
+      <ion-item class="background">
+        <ion-label>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          On Device (For fast devices)
+        </ion-label>
+        <ion-radio value="d" checked="{{bibleSearchProcessing == 'd'}}"></ion-radio>
+      </ion-item>
+
+      <ion-item class="background">
+        <ion-label>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          On Server (For slow devices or web)
+        </ion-label>
+        <ion-radio value="s" checked="{{bibleSearchProcessing == 's'}}"></ion-radio>
+      </ion-item>
+
+    </ion-radio-group>
+  </ion-list>
+  <ion-list class="background">
+    <ion-radio-group (ionChange)="changeLanguage($event)">
+      <ion-list-header class="sectionActive">
+        <b>Language</b>
+      </ion-list-header>
+      <ion-item class="background">
+        <ion-label>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          English & Arabic
+        </ion-label>
+        <ion-radio value="enar" checked="{{bibleLanguage == 'enar'}}"></ion-radio>
+      </ion-item>
+
+      <ion-item class="background">
+        <ion-label>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          English Only
+        </ion-label>
+        <ion-radio value="en" checked="{{bibleLanguage == 'en'}}"></ion-radio>
+      </ion-item>
+
+      <ion-item class="background">
+        <ion-label>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          Arabic Only
+        </ion-label>
+        <ion-radio value="ar" checked="{{bibleLanguage == 'ar'}}"></ion-radio>
+      </ion-item>
+
+    </ion-radio-group>
+  </ion-list>
+
+  <!--
+  <ion-list class="background">
+    <ion-radio-group (ionChange)="changeSearchMode($event)">
+      <ion-list-header class="sectionActive">
+        <b>Search Mode</b>
+      </ion-list-header>
+      <ion-item class="background">
+        <ion-label>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          Whole Word
+        </ion-label>
+        <ion-radio value="w" checked="{{bibleSearchMode == 'w'}}"></ion-radio>
+      </ion-item>
+
+      <ion-item class="background">
+        <ion-label>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          Partial Word
+        </ion-label>
+        <ion-radio value="p" checked="{{bibleSearchMode == 'p'}}"></ion-radio>
+      </ion-item>
+
+    </ion-radio-group>
+  </ion-list>
+  -->
+  <ion-grid>
+    <ion-row>
+      <ion-col text-center>
+          <button class="cp-button-login" ion-button block (click)="goToPreviousPage()">
+            Apply Settings
+          </button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

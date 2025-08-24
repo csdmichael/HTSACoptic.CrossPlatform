@@ -1,0 +1,131 @@
+<ion-content class="cp-content-login" hide-tabs>
+  
+  <ion-grid fixed padding>
+  
+    <form #loginForm="ngForm" novalidate>
+      
+      <ion-row>
+        <ion-col text-center>
+          <br/><br/>
+          <!--Application Title Here  -->
+          <ion-label class="cp-login-title">HTSA Coptic App</ion-label>
+          <br/>
+          <p style="color: white;">
+          <a (click)="showAppVersions()" style="cursor:pointer">v {{appVersionInfo}}</a>
+          </p>
+        </ion-col>
+      </ion-row>
+      <!--
+      <ion-row>
+        <ion-col no-padding>
+         <ion-item class="cp-input-field">
+            <ion-input name="username" type="text" [(ngModel)]="loginData.username" placeholder="Phone (Digits Only) or Email" required></ion-input>
+          </ion-item>
+          <ion-item class="cp-input-field">
+            <ion-input name="password" type="password" [(ngModel)]="loginData.password" placeholder="Password" required></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+      -->
+      <!--Spacing-->
+      
+      <ion-row style="height: 5px"> 
+      </ion-row>
+      <ion-row>
+          
+            <ion-col text-center>
+              <p style="color: white;">
+                <b>The Holy Theotokos and Saint Athanasius Coptic Orthodox Church</b>
+                <br/> <br/>
+                1750 Huckins Rd, Cheshire, CT 06410            
+              </p>
+              <br/>
+                <a (click)="ChurchWebsite()" style="cursor:pointer">Church Website</a>
+            </ion-col>
+      </ion-row>
+      <ion-row style="height: 20px"> 
+      </ion-row>
+      <ion-row>
+        <ion-col text-center>
+          <!--PW Logo Here  -->
+          <!--<img src="{{imagesRoot}}/App/Logo.png" class="cp-logo-img" alt="Your Logo Here" id="cp_logo" />-->
+          <img src="../../assets/icon/Logo.png" class="cp-logo-img" alt="Your Logo Here" id="cp_logo" />
+        </ion-col>
+      </ion-row>
+      
+      <!--Spacing-->
+        <ion-row style="height: 10px"> 
+        </ion-row>
+        
+        <!-- Login Button  -->
+      <ion-row>
+        <ion-col align-items-center>
+          <button class="cp-button-login" ion-button block (click)="login()">
+                    Member Log In
+            </button>
+        </ion-col>
+      </ion-row>
+      
+        <!--Spacing-->
+        <ion-row style="height: 10px"> 
+        </ion-row>
+      
+      <ion-row>
+       
+       <!-- Register Button  -->
+        
+        <ion-col align-items-center>
+          <button class="cp-button-blue" ion-button block (click)="Register()">
+                    Register
+            </button>
+        </ion-col>
+      
+        <ion-col  text-center>
+            <button class="cp-button-blue" ion-button block (click)="Guest()">
+                      Guest
+              </button>
+          </ion-col>
+      </ion-row>
+      <!--Spacing-->
+        <ion-row style="height: 20px">         
+        </ion-row>
+
+        <ion-row  *ngIf="showDownloadAppIcons">
+        <!-- Download App  -->
+        <ion-col  text-center>
+          <button  (click)="DownloadAndroid()">
+                    <img src="{{imagesRoot}}/google-play.png"  alt="Your Logo Here" id="cp_googlePlay" />
+            </button>
+        </ion-col>
+        <ion-col text-center>
+            <button  (click)="DownloadIOS()">
+                    <img src="{{imagesRoot}}/app-store.png"  alt="Your Logo Here" id="cp_appStore" />
+              </button>
+          </ion-col>
+      </ion-row>
+      <!--
+      <ion-row  *ngIf="!showDownloadAppIcons">
+        <ion-col  text-center>
+          <p style="color: white;">
+            Current Platform: {{platformValue}}
+          </p>
+        </ion-col>
+      </ion-row>
+      -->
+       <!--Spacing-->
+        <ion-row style="height: 20px"> 
+        </ion-row>
+      <ion-row>
+          <!--
+          <ion-col text-center>
+            <a (click)="UserAgreement()" style="cursor:pointer">User Agreement</a>
+          </ion-col>
+          -->
+          <ion-col text-center>
+              <a (click)="PrivacyPolicy()" style="cursor:pointer">Privacy Policy</a>
+            </ion-col>
+        </ion-row>
+    </form>
+  </ion-grid>
+ 
+</ion-content>

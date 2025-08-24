@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+      Library Categories
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+        <ion-grid style="cursor:pointer">
+            <ion-row wrap>
+                <ion-col (click)="goToOtherPage('Books', 'books')" text-center size="4">
+                    <img src="../assets/icon/Books.png">
+                    <br/>Books
+                </ion-col>
+                <ion-col (click)="goToOtherPage('Photos', 'photos')" text-center size="4">
+                    <img src="../assets/icon/Photos.png">
+                    <br/>Photos
+                </ion-col>
+                <ion-col (click)="goToOtherPage('Videos', 'videos')"  text-center size="4">
+                    <img src="../assets/icon/Videos.png">
+                    <br/>Videos
+                </ion-col>
+            
+                <ion-col (click)="goToOtherPage('Audio', 'audio')" text-center size="4">
+                    <img src="../assets/icon/Audio.png">
+                    <br/>Audio
+                </ion-col>
+
+                <ion-col (click)="goToOtherPage('RadioFM', 'songs/English')" [class.hide]="!isAppAdmin" text-center size="4">
+                    <img src="../assets/icon/RadioFM.png">
+                    <br/>Radio FM
+                </ion-col>
+
+                <ion-col (click)="goToOtherPage('ArabicFM', 'songs/Arabic')" [class.hide]="!isAppAdmin" text-center size="4">
+                    <img src="../assets/icon/ArabicFM.png">
+                    <br/> Arabic FM
+                </ion-col>
+            </ion-row>
+        </ion-grid>
+</ion-content>

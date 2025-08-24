@@ -1,0 +1,70 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <app-person-menu [srcPage]="'tabCalendar'"></app-person-menu>
+    <ion-title align-self-center>
+      Calendar
+    </ion-title>
+  </ion-toolbar>
+    <table class="tblHeader">
+        <tr>
+            <td style="width:2%">
+                &nbsp;
+            </td>
+            <td style="width:20%">
+                Start
+            </td>
+            <td style="width:20%">
+                Finish
+            </td>
+            <td style="width:50%">
+                Event
+            </td>
+            <td style="width:8%">
+              <b>View</b>
+            </td>
+        </tr>
+    </table>
+</ion-header>
+
+<ion-content class="background">
+   <ion-list class="background">
+    <ion-item  no-padding *ngFor="let grpEvent of events" class="background"> <!-- [routerLink]="['/event-details', item.id]"-->
+        <table style="cursor:pointer;width: 100%; padding-left: 0px; padding-bottom: 0px; padding-top:0px;">
+          <tr>
+              <td style="width:100%; background-color:navy; color:white">
+                <b>&nbsp;{{ grpEvent.FormattedStartDate }}</b>
+              </td>
+          </tr>
+          <tr>
+              <td style="width:100%;background-color:transparent;">
+                <ion-list class="background">
+                  <ion-item  no-padding *ngFor="let event of grpEvent.Events" class="background"> <!-- [routerLink]="['/event-details', item.id]"-->
+                    <table style="cursor:pointer;width: 100%; padding-left: 0px; padding-top:0px;padding-bottom: 0px; background-color:transparent">
+                      <tr>
+                          <td style="width:2%">
+                              
+                          </td>
+                          <td style="width:20%">
+                              <strong style="font-size:12px">{{ event.StartTime }}</strong>
+                          </td>
+                          <td style="width:20%">
+                              <strong style="font-size:12px">{{ event.EndTime }}</strong>
+                          </td>
+                          <td style="width:50%">  
+                            <strong style="font-size:12px">
+                              <a (click)="OpenEvent(event)" style="cursor:pointer">{{ event.Summary }}</a>
+                            </strong>
+                          </td>
+                          <td style="width:8%" (click)="OpenEvent(event)">
+                            <ion-icon name="ios-arrow-forward" style="zoom:1.5;"></ion-icon>
+                          </td>
+                      </tr>
+                    </table>
+                  </ion-item>
+                </ion-list>
+              </td>
+          </tr>
+        </table>
+    </ion-item>
+  </ion-list>
+</ion-content>

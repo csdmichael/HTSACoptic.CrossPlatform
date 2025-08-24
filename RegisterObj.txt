@@ -1,0 +1,14 @@
+regPerson (m,c,p,s,r,f)
+firstName
+lastName
+email
+phone
+password
+confirm
+dobDay
+dobMonth
+dobYear
+country
+address
+city
+state

@@ -1,0 +1,25 @@
+import { IonicModule } from '@ionic/angular';
+import { IonicErrorHandler } from 'ionic-angular';
+import { RouterModule } from '@angular/router';
+import { NgModule, ErrorHandler, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { OpenAudioPage } from './openAudio.page';
+import { LibraryService } from 'src/services/library/library.service';
+import { FileDownloadService } from 'src/services/fileDownload/file-download.service';
+// import { IonicAudioModule, WebAudioProvider, defaultAudioProviderFactory, CordovaMediaProvider } from 'ionic-audio';
+
+@NgModule({
+  imports: [
+    IonicModule,
+    CommonModule,
+    FormsModule,
+    RouterModule.forChild([{ path: '', component: OpenAudioPage }])
+  ],
+  providers: [{provide: ErrorHandler, useClass: IonicErrorHandler}, LibraryService, FileDownloadService],
+  schemas: [ CUSTOM_ELEMENTS_SCHEMA ],
+  declarations: [OpenAudioPage]
+})
+export class OpenAudioPageModule {}
+
+

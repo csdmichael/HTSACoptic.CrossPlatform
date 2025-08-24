@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "684967584325",
+    "firebase_url": "https://htsacoptic.firebaseio.com",
+    "project_id": "htsacoptic",
+    "storage_bucket": "htsacoptic.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:684967584325:android:483ec150e44f5c6f",
+        "android_client_info": {
+          "package_name": "org.htsacoptic.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "684967584325-tq983abgvnqjf0oum1t7b5u0vbh4m408.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAaQsibYf7rjzCEqJI_XqIydM_VPArG0WI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "684967584325-tq983abgvnqjf0oum1t7b5u0vbh4m408.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

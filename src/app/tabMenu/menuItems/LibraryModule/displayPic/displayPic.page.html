@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+      {{title}}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+    <div [class.hide]="ImagesCount != 'Single'">
+    <ion-card class="background">
+      <img [src]="sanitize(imgUrl)">
+    </ion-card>
+  </div>
+  <div [class.hide]="ImagesCount != 'Multiple'">
+    <ion-list class="background">
+      <ion-item *ngFor="let img of myImages" class="background">
+        <ion-card class="background">
+
+          <img [src]="sanitize(img.fullFileURL)" />
+        </ion-card>
+
+      </ion-item>
+    </ion-list>
+  </div>
+  <div [class.hide]="ImagesCount != '3D'">
+    <ion-list class="background">
+      <ion-item *ngFor="let imgFolder of myImages" class="background">
+        <table style="width:100%">
+          <tr>
+            <td>
+              {{imgFolder.title}}
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <ion-grid>
+                <ion-row>
+                  <ion-col width-33 col-4 col-md-4 col-xl-4 *ngFor="let img of imgFolder?.children" (click)="viewImage(img)">
+                    <ion-thumbnail>
+                      <img [src]="sanitize(img?.fullFileURL)" style="cursor:pointer">
+                    </ion-thumbnail>
+                    <span style="font-size:8pt">{{img.title}}</span>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </td>
+          </tr>
+        </table>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

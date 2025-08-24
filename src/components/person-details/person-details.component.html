@@ -1,0 +1,119 @@
+<ion-card style="color:navy; font-size:20pt; font-weight:bold">
+    {{PersonDetails.FirstName}} 
+    {{PersonDetails.MiddleName}}
+    {{PersonDetails.LastName}}
+</ion-card>
+<ion-card>
+    <img [src]="PicUrl" />
+</ion-card>
+<ion-card style="color:navy; font-size:16pt;" *ngIf="!IsSaint">
+    <table>
+        <tr>
+            <td style="width:90%">
+                <b>
+                    Contact Information
+                </b><br/><br/>
+                <table>
+                    <tr>
+                        <td style="width:100%">
+                            {{PersonDetails.Email}}
+                            <br/><br/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:100%">
+                            {{PersonDetails.phone}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:100%">
+                            &nbsp;
+                        </td>
+                    </tr>
+                </table>
+            </td>
+            <td style="width:10%">
+                <ion-avatar (click)="emailPerson()" style="zoom:0.8;">
+                    <img src="{{imagesRoot}}/email.png"/>
+                </ion-avatar>
+                <ion-avatar (click)="smsPerson()" style="zoom:0.8;">
+                    <img src="{{imagesRoot}}/sms.png"/>
+                </ion-avatar>
+                <ion-avatar (click)="callPerson()" style="zoom:0.8;">
+                    <img src="{{imagesRoot}}/call.png"/>
+                </ion-avatar>
+            </td>
+        </tr>
+    </table>
+    
+</ion-card>
+<ion-card style="color:navy; font-size:16pt;" *ngIf="!IsSaint">
+    <b>
+        Address
+    </b><br/><br/>
+    <table>
+        <tr>
+            <td style="width:90%">
+                {{PersonDetails.address}}<br/>
+                {{PersonDetails.city}}, {{PersonDetails.state}} {{PersonDetails.country}}
+            </td>
+            <td style="width:10%">
+                <a href="https://www.google.com/maps/place/{{PersonDetails.address}}, {{PersonDetails?.city}}, {{PersonDetails?.state}} {{PersonDetails?.country}}" target="blank">
+                    <ion-avatar>
+                        <img src="{{imagesRoot}}/Directions.png"/>
+                    </ion-avatar>
+                </a>
+            </td>
+        </tr>
+    </table>
+    <br/>
+</ion-card>
+<ion-card style="color:navy; font-size:16pt;">
+    <b>
+        Birth Information
+    </b><br/><br/>
+    <table>
+        <tr>
+            <td>
+                DOB Day &nbsp;&nbsp;
+            </td>
+            <td>
+                {{PersonDetails.DobDay}}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                DOB Month &nbsp;&nbsp;
+            </td>
+            <td>
+                {{PersonDetails.DobMonth}}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                DOB Year &nbsp;&nbsp;
+            </td>
+            <td>
+                {{PersonDetails.DobYear}}
+            </td>
+        </tr>
+    </table>
+</ion-card>
+<ion-card style="color:navy; font-size:16pt;" *ngIf="IsSaint">
+    <b>
+        End of Life on Earth
+    </b><br/><br/>
+    <table>
+        <tr>
+            <td>
+                {{PersonDetails.DOD}}
+            </td>
+        </tr>
+    </table>
+</ion-card>
+<ion-card style="color:navy; font-size:16pt;">
+    <b>
+        Biography
+    </b><br/><br/>
+    <span [innerHTML]="PersonDetails.Bio"></span>
+</ion-card>

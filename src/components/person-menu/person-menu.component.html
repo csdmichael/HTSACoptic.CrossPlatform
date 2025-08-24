@@ -1,0 +1,20 @@
+    <!-- If guest, Show back button  -->
+    <ion-buttons slot="start" *ngIf="isGuest">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <!-- If member, Show Person Avatar -->
+    <table *ngIf="!isGuest">
+        <tr>
+            <td>
+                <ion-avatar item-start  (click)="goToPersonMenu()">
+                    <img [src]="personAvatarUrl" />
+                </ion-avatar>
+            </td>
+            <td>
+                 <ion-avatar>
+                    <ion-icon [name]="expandCollapseIcon" style="zoom:2.0;" (click)="goToPersonMenu()"></ion-icon>
+                </ion-avatar>
+            </td>
+        </tr>
+    </table>
+    

@@ -1,0 +1,108 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+      {{title}}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+    <div [class.hide]="SongsCount != 'Single'">
+    <audio-track #audio [track]="selectedTrack" (onFinish)="onTrackFinished($event)">
+      <div item-content style="width:100%;padding-left:10px;padding-right:10px">
+        <audio-track-play dark [audioTrack]="audio">
+          <ion-spinner></ion-spinner>
+        </audio-track-play>
+        <strong>{{audio.title}}</strong>
+        <audio-track-progress-bar dark progress duration [audioTrack]="audio" [ngStyle]="{visibility: audio.completed > 0 ? 'visible' : 'hidden'}"></audio-track-progress-bar>
+      </div>
+      <ion-card style="background:transparent">
+        <img src="{{audio.art}}">
+      </ion-card>
+
+    </audio-track>
+  </div>
+  <div [class.hide]="SongsCount != 'Multiple'">
+
+    <table>
+      <ion-list text-wrap  class="background">
+        <audio-track #audio *ngFor="let track of myTracks" [track]="track" (onFinish)="onTrackFinished($event)">
+          <ion-item class="background">
+            <div item-content style="width:100%;padding-left:2px;padding-right:2px">
+
+              <tr>
+                <td style="width:10%">
+
+                  <ion-thumbnail item-left>
+                    <img src="{{audio.art}}">
+                    <audio-track-play dark [audioTrack]="audio">
+                      <ion-spinner></ion-spinner>
+
+                    </audio-track-play>
+                  </ion-thumbnail>
+                </td>
+                <td style="width:90%">
+
+                  <strong>{{audio.title}}</strong>
+                  <audio-track-progress-bar dark progress duration [audioTrack]="audio" [ngStyle]="{visibility: audio.completed > 0 ? 'visible' : 'hidden'}"></audio-track-progress-bar>
+                </td>
+              </tr>
+
+
+
+            </div>
+          </ion-item>
+        </audio-track>
+      </ion-list>
+    </table>
+  </div>
+  <!--
+    <ion-label>Select track to play</ion-label>
+    <ion-select [(ngModel)]="selectedTrack">
+      <ion-option *ngFor="let track of allTracks" value="{{track.id}}">{{track.title}}</ion-option>
+    </ion-select>
+  -->
+  <div [class.hide]="SongsCount != '3D'">
+    <ion-list class="background">
+      <ion-item *ngFor="let tracks of tracks3D"  class="background">
+        <table style="width:100%">
+          <tr>
+            <td class="sectionActive" style="width:100%; cursor:auto">
+              <b>{{tracks.title}}</b>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <ion-grid>
+                <ion-row>
+                  <ion-col width-33 col-4 col-md-4 col-xl-4 *ngFor="let track3d of tracks?.tracks">
+                    <table>
+                      <tr>
+                        <td>
+                          <ion-thumbnail item-left>
+                            <img src="{{imagesRoot}}/mp3Main.png" style="cursor:pointer" (click)="openAudio(track3d)">  
+                          </ion-thumbnail>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <span style="font-size:8pt">{{track3d.title}}</span>
+                        </td>
+                      </tr>
+                    </table>
+                    
+                    
+                  </ion-col>
+                </ion-row>
+
+              </ion-grid>
+            </td>
+          </tr>
+        </table>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

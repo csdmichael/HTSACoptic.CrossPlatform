@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    <ion-title>
+        Directions
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+    <table style="width:95%; background-color: transparent; text-align: center">
+        <tr>
+          <td><br/></td>
+        </tr>
+        <tr>
+          <td style="width:100%">
+            <b>Church Address</b>
+          </td>
+        </tr>
+        <tr>
+            <td>
+                {{currentChurch?.CAddress}}, {{currentChurch?.CityName}}
+                <br/> 
+                {{currentChurch?.StateID}} {{currentChurch?.ZipCode}} 
+                <br/>
+                {{currentChurch?.CountryID}}
+                <br/><br/>                
+            </td>
+          </tr>
+          <tr>
+          <td><br/></td>
+        </tr>
+        <tr>
+          <td style="cursor:pointer;">
+
+            <b>Click on icon to start navigation</b>
+            <br/>
+            <br/>
+            <a href="https://www.google.com/maps/place/{{currentChurch.CAddress}}, {{currentChurch?.CityName}}, {{currentChurch?.StateID}} {{currentChurch?.ZipCode}}" target="blank">
+              <img src="{{imagesRoot}}/Directions.png">
+            </a>
+          </td>
+        </tr>
+    </table>
+
+  <br/>
+  <br/>
+</ion-content>

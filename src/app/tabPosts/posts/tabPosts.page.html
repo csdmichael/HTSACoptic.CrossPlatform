@@ -1,0 +1,84 @@
+<ion-header>
+    <ion-toolbar class="background" mode="ios">
+        <app-person-menu [srcPage]="'tabPosts'"></app-person-menu>
+        <ion-title align-self-center>
+            Posts
+        </ion-title>
+        <ion-buttons slot="end" *ngIf="isAppAdmin || isChurchAdmin">
+         <ion-icon name="add" style="zoom:2.0;" (click)="goToAddPost()"></ion-icon>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+  <ion-list text-wrap class="background">
+
+        <ion-item *ngFor="let p of postsData" class="wrap"  class="background">
+
+            <ion-card style="width:100%">
+
+                <table>
+                        <tr>
+                            <td>
+                                <ion-avatar item-start>
+                                    <img [src]="p.PictureURL">
+                                </ion-avatar>
+                            </td>
+                            <td>
+                                
+                                <h2>&nbsp;{{p.PersonName}}</h2>
+                                <p>&nbsp;{{p.PostTime}}</p>
+                            </td>
+                        </tr>
+                </table>
+
+                <img [src]="p.PostImageUrl" />
+
+                <ion-card-content>
+                    <span  [innerHTML]="p?.PostBody">             
+                    </span>
+                    <!--<p>{{p?.PostBody}}</p>-->
+                    <br/>
+                    <table style="width:100%"  *ngIf="isAppAdmin || isChurchAdmin">
+                        <tr>
+                            <td style="width:90%">&nbsp;</td>
+                            <td style="width:10%">
+                                <ion-icon name="create" style="zoom:2.0;" (click)="goToEditPost(p)"></ion-icon>
+                            </td>
+                            <!--
+                            <td style="width:10%">
+                                <ion-icon name="trash" style="zoom:2.0;" (click)="deletePost(p)"></ion-icon>
+                            </td>
+                            -->
+                        </tr>
+                    </table>
+                </ion-card-content>
+                <!--
+                <ion-row>
+                    <ion-col>
+                        <button ion-button icon-left clear small>
+                            <ion-icon name="thumbs-up"></ion-icon>
+                            <div>12 Likes</div>
+                        </button>
+                    </ion-col>
+                    <ion-col>
+                        <button ion-button icon-left clear small>
+                            <ion-icon name="text"></ion-icon>
+                            <div>4 Comments</div>
+                        </button>
+                    </ion-col>
+                    <ion-col center text-center>
+                        <ion-note>
+                            +++
+                        </ion-note>
+                    </ion-col>
+                </ion-row>
+                -->
+            </ion-card>
+            
+
+
+        </ion-item>
+
+    </ion-list>
+</ion-content>

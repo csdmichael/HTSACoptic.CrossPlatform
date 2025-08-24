@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+      Saints
+    </ion-title>
+  </ion-toolbar>
+  <ion-searchbar placeholder='Type a Keyword'
+      [(ngModel)]="searchInput"
+      (ionInput)="onSearchInput($event.target.value)">
+    </ion-searchbar>
+  
+  <table style="width:100%; background-color: transparent;;padding:0"> 
+        <tr class="recordsCount">
+            <td>
+                &nbsp;
+            </td>
+            <td>
+                {{saintsList.length}} record(s) found!
+            </td>
+            <td>
+                &nbsp;
+            </td>
+        </tr>
+    </table>
+</ion-header>
+
+<ion-content class="background">
+  <app-people-list [srcPage]="'SaintsPage'" [isSaint]="true" [destPage]="'PersonPage'" [destPageBaseRouter]="'tabs/tabMenu'" [peopleList]="saintsList"></app-people-list>
+</ion-content>

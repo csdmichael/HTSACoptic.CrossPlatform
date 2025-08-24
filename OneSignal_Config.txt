@@ -1,0 +1,2 @@
+OneSignal App Id: 6a1e7d32-2750-4f0a-bf41-6e4044ea1095
+Google Id: 684967584325

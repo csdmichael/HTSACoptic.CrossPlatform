@@ -1,0 +1,95 @@
+
+
+    /* Frid System For Desktop View */
+  /*Extra Large Screen Size*/
+  @media (min-width: 1200px) {
+      .grid[fixed] {
+          width: 420px;
+          max-width: 100%;
+          margin-top : 5% !important;
+      }
+  }
+  /*Large Screen Size*/
+  @media (min-width: 992px) {
+      .grid[fixed] {
+          width: 420px;
+          max-width: 100%;
+          margin-top : 5% !important;
+      }
+  }
+  /*Medium Screen Size*/
+  @media (min-width: 768px) {
+      .grid[fixed] {
+          width: 420px;
+          max-width: 100%;
+          margin-top : 5% !important;
+      }
+  }
+  /*Small Screen Size*/
+  @media (min-width: 576px) {
+      .grid[fixed] {
+          width: 420px;
+          max-width: 100%;
+          margin-top : 5% !important;
+      }
+  }
+  /* Login Content */
+  ion-content.cp-content-login {
+      --background: url("../../assets/icon/bg.jpg") no-repeat center center !important;
+      -webkit-background-size: cover;
+      -moz-background-size: cover;
+      -o-background-size: cover;
+      background-size: cover;
+  }
+  /* Login Form Layout */
+  .login-form {
+      width: 30rem;
+      margin-left: auto;
+      margin-right: auto;
+  }
+  /* Logo */
+ .cp-logo-img {
+      display: inline-block !important;
+      width: 270px !important;
+      
+      margin: 20px 0px 0px 0px !important;
+  }
+  /* Application Login Title */
+  .cp-login-title {
+      font-family: HelveticaNeue-Medium !important;
+      font-size: 16pt !important;
+      color: rgb(255,255,255) !important;
+      letter-spacing: 0.58px !important;
+      text-align: center !important;
+      margin: 0px 0px 0px 0px !important;
+  }
+  /* Login Page Input Field */
+  .cp-input-field {
+      font-family: HelveticaNeue-Light !important;
+      font-size: 15pt !important;
+      color: blue !important;
+      letter-spacing: 0.58px !important;
+  }
+  /* Change in Exsting CSS */
+  /* Item Padding and Change Background */
+  .item {
+      padding: 5px 10% 5px 10% !important;
+      background-color: transparent !important;
+  }
+  /* Login Button */
+  .cp-button-login {
+    font-family: HelveticaNeue-Medium !important;
+    font-size: 16pt !important;
+    color: white !important;
+    letter-spacing: 0.58px !important;
+    text-align: center !important;
+    background-color: rgb(28, 139, 250) !important;
+    height: 100%;
+    width: 98%;
+}
+
+  ion-col.ColStyle {
+    align-content: center;
+    align-items: center;
+  }
+

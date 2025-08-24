@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+      People
+    </ion-title>
+  </ion-toolbar>
+  <ion-searchbar placeholder='Type a Keyword'
+      [(ngModel)]="searchInput"
+      (ionInput)="onSearchInput($event.target.value)">
+    </ion-searchbar>
+  <ion-segment [(ngModel)]="statusTab" class="background" *ngIf="!isGuest">
+    <ion-segment-button value="1" (click)="getPeople(1,'')">
+      Active
+    </ion-segment-button>
+    <ion-segment-button value="0" (click)="getPeople(0,'')">
+      Not Active
+    </ion-segment-button>
+  </ion-segment>
+  <table style="width:100%; background-color: transparent;;padding:0"> 
+        <tr class="recordsCount">
+            <td>
+                &nbsp;
+            </td>
+            <td>
+                {{peopleList.length}} record(s) found!
+            </td>
+            <td>
+                &nbsp;
+            </td>
+        </tr>
+    </table>
+</ion-header>
+
+<ion-content class="background">
+  <app-people-list [srcPage]="'PeoplePage'" [isSaint]="false" [destPage]="'PersonPage'" [destPageBaseRouter]="'tabs/tabMenu'" [peopleList]="peopleList"></app-people-list>
+</ion-content>

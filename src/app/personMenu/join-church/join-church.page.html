@@ -1,0 +1,86 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>Join Church Request</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+  <ion-card>
+    <table style="width:95%; background-color: transparent;">
+        <tr>
+          <td colspan="3"><br/></td>
+        </tr>
+        <tr>
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                <b>{{currentChurch?.ChurchName}}</b>
+            </td> 
+            <td>&nbsp;&nbsp;</td>
+        </tr>
+        <tr>
+          <td colspan="3"><br/></td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;</td>
+          <td>
+              {{currentChurch?.CAddress}}, {{currentChurch?.CityName}}
+              <br/> 
+              {{currentChurch?.StateID}} {{currentChurch?.ZipCode}} 
+              <br/>
+              {{currentChurch?.CountryID}}
+              <br/><br/>                
+          </td>
+          <td>&nbsp;&nbsp;</td>
+        </tr>
+        <tr>
+          <td colspan="3"><br/></td>
+        </tr>
+        
+        <tr *ngIf="currentChurch?.StatusID == ''">
+          <td>&nbsp;&nbsp;</td>
+          <td style="width:100%;">
+              <button class="cp-button-blue" ion-button block (click)="join(currentChurch)">
+                  Join
+              </button>
+          </td>
+          <td>&nbsp;&nbsp;</td>
+        </tr>
+        <tr *ngIf="currentChurch?.StatusID == 'ACC'">
+          <td>&nbsp;&nbsp;</td>
+          <td style="width:100%;">
+                  <b> Joined since {{currentChurch?.JoinTime}} </b>
+          </td>
+          <td>
+            <ion-avatar style='zoom:0.6'>
+              <img src="../../assets/icon/greenCircle.png"/>
+            </ion-avatar>
+          </td>
+        </tr>
+        <tr *ngIf="currentChurch?.StatusID == 'PEND'">
+          <td>&nbsp;&nbsp;</td>
+          <td style="width:100%;">
+                 <b> Request Pending Approval... </b>
+          </td>
+          <td>
+            <ion-avatar style='zoom:0.6'>
+              <img src="../../assets/icon/yellowCircle.png"/>
+            </ion-avatar>
+          </td>
+        </tr>
+        <tr *ngIf="currentChurch?.StatusID == 'REJ'">
+          <td>&nbsp;&nbsp;</td>
+          <td style="width:100%;">
+                 <b> Request rejected! </b>
+          </td>
+          <td>
+            <ion-avatar style='zoom:0.6'>
+              <img src="../../assets/icon/redCircle.png"/>
+            </ion-avatar>
+          </td>
+        </tr>
+      </table>
+  </ion-card>
+</ion-content>

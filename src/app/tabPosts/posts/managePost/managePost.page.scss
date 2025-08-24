@@ -1,0 +1,30 @@
+
+.cp-button-login {
+    font-family: HelveticaNeue-Medium !important;
+    font-size: 16pt !important;
+    color: white !important;
+    letter-spacing: 0.58px !important;
+    text-align: center !important;
+    background-color: rgb(28, 139, 250) !important;
+    height: 100%;
+    width: 90%;
+}
+
+
+.fileInput {
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    z-index: -1;
+}
+.fileInput   label {
+    color: #717171;
+    background-color: white;
+    display: inline-block;
+    cursor: pointer;
+    padding: .5em 1em;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}

@@ -1,0 +1,169 @@
+<ion-header>
+    <ion-toolbar class="background" mode="ios">
+      <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+      </ion-buttons>
+      <ion-title>
+          User Registeration
+      </ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+  <form #form="ngForm" (ngSubmit)="register(form)">
+    <ion-grid>
+      <ion-row color="primary" justify-content-center>
+        <ion-col align-self-center >
+          <div text-center style='color:navy'>
+            <h3><b>Create your account</b></h3>
+          </div>
+          <div padding style='color:navy'>
+            <strong>
+              It is recommended that you register from your own Cell Phone. <br/><br/>
+              Your information will not be shared with anyone unless you choose to share it from your privacy settings after registeration!<br/><br/>
+              Sensitive Information such as passwords will be encrypted! <br/><br/>
+            </strong>
+          </div>
+          <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-select  name="regPerson" type="" placeholder="Who are you registering?" ngModel required>
+                <ion-select-option value="m">Myself</ion-select-option>
+                <ion-select-option value="c">My Child</ion-select-option>
+                <ion-select-option value="p">My Parent</ion-select-option>
+                <ion-select-option value="s">My Spouse</ion-select-option>
+                <ion-select-option value="r">My Relative</ion-select-option>
+                <ion-select-option value="f">My Friend</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-input  name="firstName" type="text" placeholder="First Name" ngModel required></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-input  name="middleName" type="text" placeholder="Middle Name" ngModel></ion-input>
+            </ion-item>
+            <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-input  name="lastName" type="text" placeholder="Last Name" ngModel required></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-select  name="gender" type="" placeholder="Gender" ngModel="">
+                <ion-select-option value=""></ion-select-option>
+                <ion-select-option value="F">Female</ion-select-option>
+                <ion-select-option value="M">Male</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-input name="email" type="email" placeholder="your@email.com" ngModel required></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-input name="phone" type="number" placeholder="Cell Phone - digits only (e.g: 0000000000)" ngModel></ion-input>
+            </ion-item>
+            <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-input name="password" type="password" placeholder="Password (8 chars \ digits or more)" ngModel required></ion-input>
+            </ion-item>
+            <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-input name="confirm" type="password" placeholder="Password again" ngModel required></ion-input>
+            </ion-item>
+            <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-select  name="dobDay" type="" placeholder="DOB Day" ngModel required>
+                <ion-select-option value="01">01</ion-select-option>
+                <ion-select-option value="02">02</ion-select-option>
+                <ion-select-option value="03">03</ion-select-option>
+                <ion-select-option value="04">04</ion-select-option>
+                <ion-select-option value="05">05</ion-select-option>
+                <ion-select-option value="06">06</ion-select-option>
+                <ion-select-option value="07">07</ion-select-option>
+                <ion-select-option value="08">08</ion-select-option>
+                <ion-select-option value="09">09</ion-select-option>
+                <ion-select-option value="10">10</ion-select-option>
+                <ion-select-option value="11">11</ion-select-option>
+                <ion-select-option value="12">12</ion-select-option>
+                <ion-select-option value="13">13</ion-select-option>
+                <ion-select-option value="14">14</ion-select-option>
+                <ion-select-option value="15">15</ion-select-option>
+                <ion-select-option value="16">16</ion-select-option>
+                <ion-select-option value="17">17</ion-select-option>
+                <ion-select-option value="18">18</ion-select-option>
+                <ion-select-option value="19">19</ion-select-option>
+                <ion-select-option value="20">20</ion-select-option>
+                <ion-select-option value="21">21</ion-select-option>
+                <ion-select-option value="22">22</ion-select-option>
+                <ion-select-option value="23">23</ion-select-option>
+                <ion-select-option value="24">24</ion-select-option>
+                <ion-select-option value="25">25</ion-select-option>
+                <ion-select-option value="26">26</ion-select-option>
+                <ion-select-option value="27">27</ion-select-option>
+                <ion-select-option value="28">28</ion-select-option>
+                <ion-select-option value="29">29</ion-select-option>
+                <ion-select-option value="30">30</ion-select-option>
+                <ion-select-option value="31">31</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-select  name="dobMonth" type="" placeholder="DOB Month" ngModel required>
+                <ion-select-option value="01">January</ion-select-option>
+                <ion-select-option value="02">February</ion-select-option>
+                <ion-select-option value="03">March</ion-select-option>
+                <ion-select-option value="04">April</ion-select-option>
+                <ion-select-option value="05">May</ion-select-option>
+                <ion-select-option value="06">June</ion-select-option>
+                <ion-select-option value="07">July</ion-select-option>
+                <ion-select-option value="08">August</ion-select-option>
+                <ion-select-option value="09">September</ion-select-option>
+                <ion-select-option value="10">October</ion-select-option>
+                <ion-select-option value="11">November</ion-select-option>
+                <ion-select-option value="12">December</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-item>
+              <ion-input name="dobYear" type="number" placeholder="DOB Year (Optional)" ngModel></ion-input>
+            </ion-item>
+            <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-select  name="country" type="" placeholder="Country" ngModel="USA" required>
+                <ion-select-option value="USA">United States</ion-select-option>
+                <ion-select-option value="EGY">Egypt</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-select  name="state" type="" placeholder="State" ngModel="CT" required>
+                <ion-select-option value="CT">CT</ion-select-option>
+                <ion-select-option value="RI">RI</ion-select-option>
+                <ion-select-option value="NH">NH</ion-select-option>
+                <ion-select-option value="MA">MA</ion-select-option>
+                <ion-select-option value="NJ">NJ</ion-select-option>
+                <ion-select-option value="NY">NY</ion-select-option>
+                <ion-select-option value="ZZ">Not Applicable</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-input  name="city" type="text" placeholder="City (e.g: Cheshire)" ngModel required></ion-input>
+            </ion-item>
+            <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-input  name="address" type="text" placeholder="Address" ngModel required></ion-input>
+            </ion-item>
+            
+            <ion-button  size="large" type="submit" [disabled]="form.invalid" expand="block">Register</ion-button>
+          </ion-col>
+      </ion-row>
+    </ion-grid>
+  </form>
+  <div class="background" padding style='color:navy'>   
+    <b>+ Read this carefully +</b><br/>
+    <strong>
+      You will receive an email with an activation code to activate your account after you register. <br/>
+      Please, check your spam and Junk folders if you donot see the email in your inbox! <br/>
+    </strong>
+    
+    <br/>
+  </div>
+</ion-content>

@@ -1,0 +1,15 @@
+///////////////////////////////////////////////////////////////////////
+////// Virgin Mary & Archangel Michael Church, Hamden, CT, USA ////////
+////// Author: Michael Yaacoub ////////////////////////////////////////
+////// Email: csdmichael@gmail.com ////////////////////////////////////
+///////////////////////////////////////////////////////////////////////
+
+export class Country{
+    CountryID: string;
+    CountryName: string;
+
+    constructor(obj?: any){
+        this.CountryID = obj && obj.CountryID || null;
+        this.CountryName = obj && obj.CountryName || null;
+    }
+}

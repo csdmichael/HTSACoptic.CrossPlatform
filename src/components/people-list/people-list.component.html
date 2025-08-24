@@ -1,0 +1,21 @@
+<ion-list class="background">
+    <ion-item *ngFor="let p of peopleList" class="wrap" class="background">
+        <table style="width:100%;padding: 0px !important;">
+            <tr style="height:0" (click)="goToPersonDetails(p)">
+                <td style="width:20%">
+                    <br/>
+                    <ion-thumbnail item-start style="zoom:1.0;">
+                        <img [src]="getPictureUrl(p.PictureName, p.HasPic)" />
+                    </ion-thumbnail>
+                    <br/>
+                </td>
+                <td style="width:70%">
+                    <strong>{{p.DisplayName}}</strong>
+                </td>
+                <td style="width:10%">
+                    <ion-icon name="ios-arrow-forward" style="zoom:1.5;"></ion-icon>
+                </td>
+            </tr>
+        </table>
+    </ion-item>
+</ion-list>

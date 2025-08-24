@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>Profile Photo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+  <ion-card>
+    <img [src]="base64Image" *ngIf="base64Image" style='width:100%' /> 
+
+  <!--
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed" *ngIf="isMobile">
+      <ion-fab-button (click)="accessCamera()">
+        <ion-icon name="camera"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+    <ion-fab vertical="bottom" horizontal="start" slot="fixed" *ngIf="isMobile">
+      <ion-fab-button (click)="accessGallery()">
+        <ion-icon name="images"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  -->
+    <div>
+      <ion-fab vertical="bottom" horizontal="start" slot="fixed">
+        <ion-fab-button>
+          <input type="file" (change)="savePicWeb($event)" accept="image/jpg" name="file1" id="file1" class="fileInput"/>
+          <label for="file"><ion-icon name="images" style="zoom:3.0"></ion-icon></label>
+        </ion-fab-button>
+      </ion-fab>
+      <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+        <ion-fab-button>
+          <input type="file" (change)="savePicWeb($event)" accept="image/jpg" name="file" id="file" class="fileInput"/>
+          <label for="file"><ion-icon name="camera" style="zoom:3.0"></ion-icon></label>
+        </ion-fab-button>
+      </ion-fab>
+    </div>
+    <br/><br/>
+  </ion-card>
+  
+  
+  
+</ion-content>

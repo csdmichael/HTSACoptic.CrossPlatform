@@ -1,0 +1,54 @@
+	<ion-list class="background">
+      <ion-item class="background" no-wrap *ngFor="let f of favVersesList">
+        <ion-card style="width:100%">
+          <table style="width:100%">
+            <tr>
+              <td style="background:transparent; color: black;">
+                <span *ngIf="bibleLanguage=='en' || bibleLanguage=='enar'">
+                  {{f.BookName}}
+                </span>
+                <span *ngIf="bibleLanguage == 'enar'">&nbsp;</span>
+                <span *ngIf="bibleLanguage=='ar' || bibleLanguage=='enar'">
+                  {{f.BookNameArabic}}
+                </span>
+                <span>
+                  {{f.ChapterNum}}:{{f.VerseNum}}
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span *ngIf="bibleLanguage=='en' || bibleLanguage=='enar'" style="background:transparent; color: navy">
+                  {{f.Verse}} 
+                </span>
+                <span *ngIf="bibleLanguage == 'enar'"><br/></span>
+                <span *ngIf="bibleLanguage=='ar' || bibleLanguage=='enar'" style="background:transparent; color: darkgreen; float: right">
+                  {{f.VerseArabic}} 
+                </span>
+              </td>
+            </tr>
+            <tr *ngIf="favsTab=='A'">
+              <td>
+                <br/>
+                Chosen by {{f.PeopleList.length}} 
+                <span *ngIf="f.PeopleList.length == 1">person</span>
+                <span *ngIf="f.PeopleList.length > 1">people</span>
+                <ion-grid>
+                  <ion-row wrap>
+                    <ion-col *ngFor="let p of f.PeopleList">
+                      <ion-chip>
+                        <ion-avatar>
+                          <img [src]="p.PictureUrl">
+                        </ion-avatar>
+                        <ion-label>{{p.Initials}}</ion-label>
+                      </ion-chip>
+                      
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </td>
+            </tr>
+          </table>
+        </ion-card>
+      </ion-item>
+  </ion-list>

@@ -1,0 +1,390 @@
+// App Styles
+// ----------------------------------------------------------------------------
+// Put style rules here that you want to apply to the entire application. These 
+// styles are for the entire app and not just one component. Additionally, this 
+// file can hold Sass mixins, functions, and placeholder classes to be imported 
+// and used throughout the application.
+
+@import "../../node_modules/ionic4-auto-complete/auto-complete";
+
+.vertical-align-content > *
+{
+     display: flex!important;
+     align-content: center!important;
+     align-items: center!important;
+}
+
+.cp-button-blue {
+    font-family: HelveticaNeue-Medium !important;
+    font-size: 16pt !important;
+    color: white !important;
+    letter-spacing: 0.58px !important;
+    text-align: center !important;
+    background-color: rgb(28, 139, 250) !important;
+    height: 100%;
+    width: 90%;
+}
+.cp-button-red {
+    font-family: HelveticaNeue-Medium !important;
+    font-size: 16pt !important;
+    color: white !important;
+    letter-spacing: 0.58px !important;
+    text-align: center !important;
+    background-color: red !important;
+    height: 100%;
+    width: 90%;
+}
+
+.tblHeader
+{
+    width: 100%; background-color: lightblue; font-weight:bold;
+}
+
+ion-toolbar.background {
+    --background: url('../assets/icon/headerImg.jpg')  0 0/100% 100% no-repeat;
+}
+
+.welcomeImg{
+    height: 40px; width:40px; object-fit: cover;display: block;
+}
+
+.tabBarClass {
+    
+        background: transparent;
+        background-image: url('../assets/icon/tabImg.jpg');
+        background-size: cover;
+        font-size: 11px;
+}
+
+
+.imgCard {
+        position: relative;
+        text-align: center;
+}
+    
+.card-title {
+        position: absolute;
+        top: 36%;
+        font-size: 2.0em;
+        width: 100%;
+        font-weight: bold;
+        color: #fff;
+}
+    
+.card-subtitle {
+        font-size: 1.0em;
+        position: absolute;
+        top: 52%;
+        width: 100%;
+        color: #fff;
+}
+    
+.searchbarClass{
+    padding-left:10px !important;
+}
+
+.searchButtonClass{
+    width:30px;height:40px;border-style:solid;border-width:1px;
+}
+
+ion-content.background{
+    --background: url('../assets/icon/bgImg.jpg') 0 0/100% 100% no-repeat;
+}
+
+ion-list.background{
+    --background: url('../assets/icon/bgImg.jpg') 0 0/100% 100% repeat;
+
+}
+
+ion-list-header.background{
+    --background: url('../assets/icon/itembg.png') 0 0/100% 100% repeat;
+}
+
+ion-item.background{
+    --background: url('../assets/icon/itembg.png') 0 0/100% 100% repeat;
+}
+
+ion-segment.background{
+    --background: url('../assets/icon/bgImg.jpg') 0 0/100% 100% repeat;
+}
+
+.card{
+    --background: url('../assets/icon/bgImg.jpg') 0 0/100% 100% no-repeat;
+}
+
+ion-auto-complete {
+    width: 50vw;
+  }
+  
+.hide {
+    display: none;
+  }
+
+
+
+ion-item{
+    background-color: transparent;
+}
+
+ion-select{
+    max-width: 100% !important;
+}
+
+.item-md {
+    background: transparent;
+  }
+
+  .item-ios {
+    background: transparent;
+  }
+
+ion-list{
+    background-color: transparent;
+}
+
+modal-wrapper{
+  // custom styles that will only be applied to my modal page component
+  width:90%;
+  height:90%
+}
+
+.tblHeader
+{
+    width: 98%; background-color: lightblue; font-weight:bold;
+}
+
+.tblFooter
+{
+    width: 98%; background-color: black; font-weight:bold;color:white;
+}
+
+.sectionActive{
+    background-color:navy;
+    color:white;
+    height:30px;
+    border-style: solid;
+    border-width: 3 px; 
+    border-color: black;
+    font-weight: bold;
+    text-align: center;
+    font-size: 14pt;
+    cursor: pointer;
+}
+
+.sectionInactive{
+    background-color:whitesmoke;
+    color:black;
+    height:30px;
+    border-style: solid;
+    border-width: 3 px; 
+    border-color: lightgray;
+    font-weight: bold;
+    text-align: center;
+    font-size: 12pt;
+    cursor: pointer;
+}
+
+.section{
+    width:100%;
+    background-color:whitesmoke;
+     border-style: solid;
+    border-width: 1px;
+    padding-top:10px;  
+    padding-left:10px;
+    padding-right:10px;
+    padding-bottom: 10px;
+}
+
+.sectionCenter{
+    width:100%;
+    background-color:transparent;
+     border-style: solid;
+    border-width: 1px;
+    padding-top:10px;  
+    padding-left:10px;
+    padding-right:10px;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.mandatoryAsterik{
+    width:10px;
+    color:red;
+    font-weight: bold;
+    background-color: whitesmoke;
+}
+
+.fieldLabel ion-item{
+    font-weight: bold;
+    background-color: whitesmoke;
+    color: darkslategrey;
+    
+}
+
+.fieldLabel{
+    font-weight: bold;
+    background-color: whitesmoke;
+    color: darkslategrey;
+    width:45%;
+    
+}
+
+
+.fieldValueWide{
+    background-color: white;
+    width:65%;
+    vertical-align: top;
+    padding-top: 10px;
+    padding-left: 10px;
+}
+
+.fieldLabelNarrow{
+    font-weight: bold;
+    background-color: whitesmoke;
+    color: darkslategrey;
+    width:25%;
+    vertical-align: top;
+    padding-top: 10px;
+    padding-left: 10px;
+    
+}
+
+.fieldValue ion-item{
+    background-color: white;
+}
+
+.fieldValue{
+    background-color: white;
+    width:45%;
+}
+
+.controlCell
+{
+    width:100%;
+}
+
+ion-toggle{
+    background: transparent !important;
+}
+
+ion-select{
+    width:300px;
+}
+
+.my-drop-zone {
+    border: dotted 3px blue;
+    height: 100px;
+    width: 100%;
+}
+.nv-file-over {
+    border: dotted 3px red;
+}
+/* Default class applied to drop zones on over */
+.another-file-over-class {
+    border: dotted 3px green;
+}
+html,
+body {
+    height: 100%;
+}
+
+.recordsCount
+{
+    border-style: solid;
+    border-width: 1 px; 
+    border-color: lightgray;
+    font-weight: bold;
+    text-align: center;
+    background-color: yellow 
+}
+
+.churchMsg
+{
+    border-style: solid;
+    border-width: 1 px; 
+    border-color: lightgray;
+    font-weight: bold;
+    text-align: left;
+    background-color: yellow; 
+}
+
+.memberMsg
+{
+    border-style: solid;
+    border-width: 1 px; 
+    border-color: lightgray;
+    font-weight: bold;
+    text-align: left;
+    background-color: yellow; 
+}
+
+.welcomeMsg
+{
+    border-style: solid;
+    border-width: 1 px; 
+    border-color: lightgray;
+    font-weight: bold;
+    text-align: left;
+    background-color: navy;
+    color: white; 
+}
+
+.ios, .md {
+    
+       mapChurches-page {
+    
+         .scroll {
+           height: 100%
+         }
+    
+         #map {
+           width: 100%;
+           height: 100%;
+         }
+    
+       }
+    
+   }
+
+.UploadFileClass{
+    border-style: solid;
+    border-width: 1 px; 
+    border-color: lightgray;
+    background-color: whitesmoke;
+    width:100%;
+}
+
+.cp-wip-img {
+        display: inline-block !important;
+        width: 95% !important;
+        height: 280px !important;
+        margin: 10px 0px 0px 0px !important;
+    }
+
+.ChurchName
+{
+    background-color:Navy;
+    color: white; 
+    width:95%; 
+    border-style:solid; 
+    border-width: 1px; 
+    border-color: black; 
+    text-align:center;
+    font-size: 14pt;
+}
+
+.ChurchAddress
+{
+    font-weight: bold;
+    background-color: transparent;
+    color: darkslategrey;
+    width:100%;
+    vertical-align: top;
+    text-align: center;
+    padding-top: 10px;
+    padding-left: 10px;
+    font-size: 12pt;
+    border-style:solid; 
+    border-width: 1px; 
+    border-color: black; 
+}

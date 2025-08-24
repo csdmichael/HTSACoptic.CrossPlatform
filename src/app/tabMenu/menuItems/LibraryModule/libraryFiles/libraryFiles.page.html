@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+            {{currFolder?.title}}
+    </ion-title>
+    <ion-buttons slot="end">
+            <!--
+            <button [class.hide]="!showPlayAll" (click)="goToPlayAll()" style="width:30px;height:30px;border-style:solid;border-width:1px">
+                <ion-icon name="ios-play"></ion-icon>
+            </button>
+            <button [class.hide]="!showPlayAllVideo" (click)="goToPlayAllVideo()" style="width:30px;height:30px;border-style:solid;border-width:1px">
+                <ion-icon name="ios-play"></ion-icon>
+            </button>
+            
+            <button [class.hide]="!showShowAll" (click)="goToShowAll()" style="width:30px;height:30px;border-style:solid;border-width:1px">
+                <ion-icon name="ios-images"></ion-icon>
+            </button>
+            -->
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+      <!--
+  <br/><br/>
+  <img src="{{imagesRoot}}/App/WIP.jpg" class="cp-wip-img" alt="Your Logo Here" id="cp_wip" />
+  -->
+    <ion-list wrap-text class="background">
+        <ion-item *ngFor="let f of folderChildren" class="wrap" class="background">
+            <table style="width:100%">
+                <tr>
+                    <td style="cursor:pointer">
+                        <ion-thumbnail item-start>
+                            <img [src]="sanitize(f.thumbnailURL)" (click)="goToFolderPage(f)">
+                        </ion-thumbnail>
+
+                    </td>
+                    <td style="width:80%; cursor:pointer" (click)="goToFolderPage(f)">
+                        <b>&nbsp;&nbsp;{{f?.title}}</b>
+
+                    </td>
+                    <!--
+                    <td>
+                        <ion-icon name="arrow-forward" style="cursor:pointer"></ion-icon>
+
+                    </td>
+                    -->
+                </tr>
+
+
+            </table>
+        </ion-item>
+    </ion-list>
+</ion-content>

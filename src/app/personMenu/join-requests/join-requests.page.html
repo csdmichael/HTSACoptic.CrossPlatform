@@ -1,0 +1,12 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>Church Join Requests</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+  <app-people-list [srcPage]="'JoinRequests'" [destPage]="'MemberRequest'" [destPageBaseRouter]="'tabs/personMenu'" [peopleList]="peopleList"></app-people-list>
+</ion-content>

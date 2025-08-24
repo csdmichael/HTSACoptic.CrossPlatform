@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+        <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+      App Versions
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background" align-self-center>
+  <div text-center style='color:navy'>
+    <h3><b>Release Notes</b></h3>
+  </div>
+
+  <table style="width:98%">
+    <tr *ngFor="let appVer of appVersionsList">
+      <td style="font-weight: bold; font-size: 18px; background-color: skyblue; color: navy">
+        <table style="width:100%" (click)="expandCollapse(appVer)">
+          <tr>
+            <td style="width:90%">
+              &nbsp;&nbsp;{{appVer.VersionId}}
+              <span *ngIf="appVer.VersionId != 'Backlog'"> ({{appVer.ReleaseDate}})</span>
+              <span *ngIf="appVer.IsLatest == 1"> - Current</span>
+              <br/>
+            </td>
+            <td style="width:10%">
+              <ion-avatar>
+                <ion-icon [name]="appVer.ArrowIcon" style="zoom:2.0;"></ion-icon>
+              </ion-avatar>
+            </td>
+          </tr>
+        </table>
+        
+        <ion-list class="background" *ngIf="appVer.IsExpanded">
+          <ion-item *ngFor="let appFeature of appVer.Features" class="background">
+            <span  *ngIf="appFeature.Title != ''">{{appFeature.Title}}</span>
+          </ion-item>
+        </ion-list>
+      </td>
+    </tr>
+  </table>
+  
+</ion-content>

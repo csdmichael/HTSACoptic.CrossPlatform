@@ -1,0 +1,183 @@
+v3.5
+-------
+Saints - Create 2 Pages (List, Details) and add to General Menu
+Saints - Select Fav by People
+Person Public Screen - Fav Bible Verses, Fav Saints
+Birthdays of Week \ Month
+Calendar Refresh Automation
+
+v3.6
+------
+
+2) Admin Menu Items (List format)
+	- Maintain Section Owners
+		- Posts Owners
+		- Calendar Events Owners
+
+3) Posts
+	- Owners, Church & App Admins can add Posts
+	- Notify people on new Posts
+	- Reflect Posts on Church Website
+
+4) Calendar
+	- Add ability to update event details for Owners, Church & App Admins
+		- Add Photo
+		- Add html description
+		- Edit Event Info (Start, End, Summary)
+		- Notify people on updated Calendar details
+
+5) Birthdays of the week
+	- Birthdays People List - each person drill through goes to PersonBirthday Page
+		- Create PersonBasic Info Component
+		- Create PersonBirthday Page to use PersonBasic Component
+		- Add the following actions to PersonBirthday Page
+			- Send Custom Greeting (Choose Card, write greeting) -> Sends Push Notif, adds alert
+			- Say Sana 7elwa ma3a yasoo3 -> Sends Push Notif, adds alert
+	- Received Greetings Tab
+		- Show Greetings Messages in Posts (card) Format (Timestamp, From, Message)
+
+6) Alerts Tab
+	- List of Messages 
+		- Timestamp, From, Type (e.g: Birthday Greeting)
+		- Drill to message by Module Id, Message Id (e.g: Birthdays, {Message Id})
+
+---- Release -----------------------------------------
+
+Backlog
+----------
+
+) Admin Menu Items (List format)
+	- Maintain Group OWners
+		- Servants
+		- Deacons
+	- Add other Admin(s)	
+
+) Church Menu Items
+	- Add Clergy
+	- Add Servants
+	- Add Deacons
+
+) Calendar
+	- Add Audience Group
+	- Add Requires Registeration (Reg Opens: From, To Date)
+	- Add Check Attendance (When to check), Send Push Notif with Data to go to specific event - my attendance screen
+	- Add new Calendar events outside google calendar
+
+) Bible
+	- Fav Verses
+	- Top Picks for week
+	- Push Notif - Bible Verse of the Day
+
+) Member Relations (Friends, Relatives)
+
+) Sunday School
+
+) Cars
+
+) Media Library (PDF, Photos, Audio, Videos)
+
+) Chat Groups
+
+) Inapp Purchases 
+
+) Business Ads
+
+) Build my startup Company
+
+) Add Church Request (Names, Address, Phone, Website?, Admin)
+
+
+) Phone Verification (Optional Step in WF) - Find free (TextMagic costs money)
+	- SMS Native
+	- Phone Verify Status API & SP
+	- Protect "Phone Verify Status API" by Bearer Token
+
+================================================================================================
+Done
+=====
+0) Code Refactor
+	- Http Requests Service Class
+	- Move Common Service Methods for Calendar, Posts, Bible,
+ 	  ChurchInfo, Directions to seperate Services
+	- PKG, Test Native Email & SMS
+	- Troubleshoot Admob free on ios
+
+1) Registeration
+	- Form Validation Client side
+	- Post user to API
+	- User Validation from API - Phone & Email are new
+	- API save to DB & SP
+	- Display error if email already exists
+	- Email Activation code
+
+2) Login
+	- Activate Login Button in Login screen - Redirect to new UserLogin Page
+	- New Login Screen \ Page
+		- Add User Id, Password Controls. Add Log In Button
+		- Add Forgot \ Reset Password Link
+	- Backend Login API - Generate Token
+	- Frontend Storage for Token
+	- Add Reset Password API & SP - Send Email with new Password
+	- After login - tag user in OneSignal Push (PersonId, DisplayName)
+
+3) Account Activation
+	- Resend Code (Protect by Bearer Token)
+	- Activate Account - API & SP (Protect by Bearer Token)
+	- Delete Account (Protect by Bearer Token)
+	- Add middle name
+
+- Camera Access Description
+
+4) Add User Avatar in Title on left corner of each screen (for logged Users only)
+	- Remove Signout button from all tabs
+	- Show backarrow if guest and show User Avatar if logged user
+	- User Avatar Menu Items
+		- Profile Info
+		- Profile Photo from Web
+		- Profile Pic Testing on Web
+		- Profile Picture Testing on Mobile
+		- Profile Picture from Mobile
+		- Phone Verification (Skip - Costs money)
+		- Change Password
+		- Privacy Settings
+		- Sign Out
+		- Join Church
+			- Join Church Screen (List of Churches 
+				with Join button next to each church that turns to 
+				Cancel Request or Unjoin)
+			- Notify Admins of member request
+		- Admin Menu Items (List format)
+			- Join Requests
+				- Display Status next to each member
+				- Admin can approve / remove members
+				- Refresh Person list after Approve \ Reject
+				- Add Count of Requests in Person Menu
+				- Notify member after request approval \ rejection
+
+- Posts to take Person_Picture
+
+5) Add top tabs in Menu (General, Member) if not Guest 
+6) Member Menu Items
+	- Members
+		- Member Info Drill down (Admin Only)
+7) Version - Release Notes 
+	- New Screen for Release Notes by Version
+	- API to get current Version from DB
+	- Alert user to upgrade to new Version if he has old version, 
+	  give option to redirect to app store \ google play
+
+- Token Expiration
+
+------------------- Release 3.0---------------------------------------------------------------
+
+1) Bible
+	- Translate all Chapters to Arabic, display in UI
+	- Translate Testament to Arabic, display in UI
+	- Translate all Verses to Arabic, display in UI
+	- Search on Device Feature
+
+------------------Release 3.5-----------------------------------------------------------
+Bible - Push notifications - add lastsent date, sort asc on it instead of SentCount
+Saints - Find menu image
+Saints - Add data to Person Table
+Posts - Html instead of text, new line

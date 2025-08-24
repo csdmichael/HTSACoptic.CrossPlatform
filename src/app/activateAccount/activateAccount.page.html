@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar class="background">
+    <ion-title>
+      Account Activation
+    </ion-title>
+    <ion-buttons slot="end">
+            <button (click)="LogOut()" style="width:30px;height:30px;border-style:solid;border-width:1px" ion-button round outline color="danger">
+                <ion-icon name="exit"></ion-icon>
+            </button>
+        </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background" mode="ios">
+  <ion-grid>
+    <ion-row>
+        <ion-col text-center>
+         <b>+ Read this carefully +</b><br/>
+         
+          You should have received an email with an activation code to activate your account. <br/>
+          Please, check your spam and Junk folders if you donot see the email in your inbox! <br/>
+          Enter your Activation Code here...<br/>
+          <br/>
+          <br/>
+          <ion-item>
+              <font color='red'>*&nbsp;</font>
+              <ion-input name="activationCode" type="number" placeholder="Account Activation Code" [(ngModel)]="activationCode" required></ion-input>
+          </ion-item>
+          <br/>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <!-- Login Button  -->
+      <ion-col text-center>
+        <button class="cp-button-blue" ion-button block (click)="Activate()">
+          Activate
+        </button>
+      </ion-col>
+      <ion-col text-center>
+        <button class="cp-button-blue" ion-button block (click)="Resend()">
+          Resend new Code
+        </button>
+      </ion-col>
+      <ion-col text-center>
+        <button class="cp-button-red" ion-button block (click)="Remove()">
+          Delete Account
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col text-center>
+        <br/>
+        <b>+ To do after activation of your account +</b><br/>
+         1) Update your profile with any additional information that you like to add. To update your profile, click on your avatar<br/>
+         2) Submit Request to join the Church Services. Requests are approved by Admin (e.g: The Priest)<br/>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

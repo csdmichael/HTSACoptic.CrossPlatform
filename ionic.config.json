@@ -1,0 +1,7 @@
+{
+  "name": "HTSACoptic",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

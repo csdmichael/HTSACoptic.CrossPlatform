@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar class="background" mode="ios">
+    <ion-buttons slot="start">
+      <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+        {{(bibleLanguage == 'en' || bibleLanguage == 'enar')?currChapter?.BookName:''}} 
+        {{(bibleLanguage == 'ar' || bibleLanguage == 'enar')?currChapter?.BookNameArabic:''}} # {{currChapter?.ChapterNum}}
+    </ion-title>
+    <ion-buttons slot="end">
+        <ion-icon name="star" style="zoom:2.0;" (click)="goToFavorites()" *ngIf="!isGuest"></ion-icon>
+        <ion-icon name="settings" style="zoom:2.0;" (click)="goToSettings()"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+  <table style="width:100%; background-color: transparent;padding:0">
+        <tr class="recordsCount">
+            <td colspan="3">&nbsp;&nbsp;After typing a keyword, Click on search icon</td>
+        </tr>
+        <tr>
+            <td>
+                &nbsp;
+            </td>
+            <td style="width:90%">
+                <ion-searchbar  placeholder='Type a Keyword' class="searchbarClass"
+                    (ionInput)='onChangeSearch($event.target.value)' [(ngModel)]="currKeyword"></ion-searchbar>
+
+            </td>
+            <td style="width:10%">
+                <ion-buttons end>
+                    <ion-icon ios="ios-search" md="md-search" (click)="Search()" style="zoom:2.0;"></ion-icon>
+                </ion-buttons>
+            </td>
+            <td>
+                &nbsp;
+            </td>
+        </tr>
+        
+        <tr class="recordsCount">
+            <td>
+                &nbsp;
+            </td>
+            <td>
+                {{filteredCount}} record(s) found!
+            </td>
+            <td>
+                &nbsp;
+            </td>
+        </tr>
+    </table>
+    
+</ion-header>
+
+<ion-content class="background">
+    <ion-list class="background" text-wrap>
+
+        <ion-item *ngFor="let v of verses" class="wrap" class="background">
+            <table style="cursor:pointer;background-color: transparent; width:100%">
+                <tr>
+                    <td style="width:5%">
+                        {{v?.VerseNum}}
+                    </td>
+                    <td style="width:90%;">
+                        <ion-card style="background:transparent;font-size:16px; font-weight: bold;">
+                            <span innerHTML="{{v?.Verse}}" style="background:transparent; color: navy" *ngIf="bibleLanguage == 'en' || bibleLanguage == 'enar'"></span>
+                            <span *ngIf="bibleLanguage == 'enar'"><br/></span>
+                            <span self-align-right innerHTML="{{v?.VerseArabic}}" style="background:transparent; color: darkgreen; float:right" *ngIf="bibleLanguage == 'ar' || bibleLanguage == 'enar'"></span>
+                        </ion-card>
+                    </td>
+                    <td style="width:5%" *ngIf="!isGuest">
+                        <ion-icon name="star-outline" style="zoom:2.0;" (click)="addToFavs(v)" *ngIf="!v.IsFavVerse"></ion-icon>
+                        <ion-icon name="star" style="zoom:2.0;" (click)="deleteFromFavs(v)" *ngIf="v.IsFavVerse"></ion-icon>
+                    </td>
+                </tr>
+               
+            </table>
+        </ion-item>
+
+    </ion-list>
+
+</ion-content>

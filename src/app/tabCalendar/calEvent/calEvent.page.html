@@ -1,0 +1,140 @@
+<ion-header>
+  <ion-toolbar class="background">
+    <ion-buttons slot="start">
+      <ion-icon name="ios-arrow-back" style="zoom:2.0;" (click)="goToPreviousPage()"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+        {{currCalEvent?.Summary}}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background">
+    <br/>
+    <table>
+        <tr>
+        
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                <b>
+                    Summary
+                </b>
+            </td>
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                {{currCalEvent?.Summary}}
+            </td>
+            <td>&nbsp;&nbsp;</td>
+        </tr>
+        <tr>
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                <b>
+                    Start Date
+                </b>
+            </td>
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                {{ startDate }}
+            </td>
+            <td>&nbsp;&nbsp;</td>
+        </tr>
+        <tr>
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                <b>
+                    Start Time
+                </b>
+            </td>
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                {{currCalEvent?.StartTime}}
+            </td>
+            <td>&nbsp;&nbsp;</td>
+        </tr>
+        <tr>
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                <b>
+                    End Time
+                </b>
+            </td>
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                {{currCalEvent?.EndTime}}
+            </td>
+            <td>&nbsp;&nbsp;</td>
+        </tr>
+        <tr>
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                <b>
+                    Status
+                </b>
+            </td>
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                {{currCalEvent?.Status}}
+            </td>
+            <td>&nbsp;&nbsp;</td>
+        </tr>
+        <tr>
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                <b>
+                    Last Updated
+                </b>
+            </td>
+            <td>&nbsp;&nbsp;</td>
+            <td>
+                {{ lastUpdated }}
+            </td>
+            <td>&nbsp;&nbsp;</td>
+        </tr>
+    </table>
+    <table *ngIf="showPoster">
+            <tr>
+                <td colspan="5">
+                    <br/>
+                </td>
+            </tr>
+            <tr>
+                <td>&nbsp;&nbsp;</td>
+                <td colspan="3">
+                    <img [src]="posterUrl" />
+                </td>
+                <td>&nbsp;&nbsp;</td>
+            </tr>
+    </table>
+    <table *ngIf="showHtml">
+            <tr>
+                <td colspan="5">
+                    <br/>
+                </td>
+            </tr>
+            <tr>
+                <td>&nbsp;&nbsp;</td>
+                <td colspan="3">
+                    <span [innerHTML]="currCalEvent?.DetailsHtml"></span>     
+                </td>
+                <td>&nbsp;&nbsp;</td>
+            </tr>
+    </table>
+    <table style="width:100%">
+            <tr>
+                <td colspan="5">
+                    <br/>
+                </td>
+            </tr>
+            <tr>
+                <td>&nbsp;&nbsp;</td>
+                <td colspan="3">
+                    <button class="cp-button-submit" ion-button block (click)="downloadEvent()">
+                      Download Event
+                    </button>    
+                </td>
+                <td>&nbsp;&nbsp;</td>
+            </tr>
+    </table>
+    
+</ion-content>
